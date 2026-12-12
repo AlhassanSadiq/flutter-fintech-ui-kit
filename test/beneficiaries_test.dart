@@ -9,7 +9,12 @@ void main() {
     t,
   ) async {
     await t.pumpWidget(const KoboApp());
-    await t.tap(find.text('Send money'));
+    await t.tap(find.text('NGN balance'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('USD'));
+    await t.pumpAndSettle();
+    expect(find.text('USD balance'), findsOneWidget);
+    await t.tap(find.text('Send'));
     await t.pumpAndSettle();
     expect(find.text('Beneficiaries'), findsOneWidget);
     for (final person in beneficiaries) {
@@ -28,6 +33,13 @@ void main() {
       expect(find.text(person.name), findsOneWidget);
     }
     expect(find.text('zainab'), findsNothing);
+
+    await t.pageBack();
+    await t.pumpAndSettle();
+    expect(find.text('Beneficiaries'), findsNothing);
+    expect(find.text('Amina Bello'), findsNothing);
+    expect(find.text('USD balance'), findsOneWidget);
+    expect(find.text(r'$1,250.00'), findsWidgets);
   });
 
   testWidgets('empty state appears and clearing restores the list', (t) async {
