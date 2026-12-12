@@ -32,6 +32,33 @@ void main() {
     expect(find.text('Completed'), findsOneWidget);
     expect(find.text('₦42,000.00'), findsOneWidget);
   });
+  testWidgets('filter outgoing activity and return from a receipt', (t) async {
+    await t.pumpWidget(const KoboApp());
+    await t.drag(find.byType(ListView), const Offset(0, -230));
+    await t.pumpAndSettle();
+    await t.tap(find.text('View all'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Outgoing'));
+    await t.pumpAndSettle();
+    expect(find.text('Electricity'), findsOneWidget);
+    expect(find.text('Tomi Cole'), findsNothing);
+    await t.tap(find.text('Electricity'));
+    await t.pumpAndSettle();
+    expect(find.text('−₦12,500.00'), findsOneWidget);
+    await t.pageBack();
+    await t.pumpAndSettle();
+    expect(find.text('Electricity'), findsOneWidget);
+    expect(find.text('Tomi Cole'), findsNothing);
+    expect(
+      t
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Outgoing'))
+          .selected,
+      isTrue,
+    );
+    await t.tap(find.text('All'));
+    await t.pumpAndSettle();
+    expect(find.text('Tomi Cole'), findsOneWidget);
+  });
   testWidgets('switch currency and mask all wallet values on a narrow screen', (
     t,
   ) async {
