@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
 import 'demo.dart';
+import 'screens/beneficiaries.dart';
+import 'widgets/frame.dart';
 import 'widgets/wallet.dart';
 
 void main() => runApp(const KoboApp());
+
+ThemeData koboTheme(Brightness brightness) => ThemeData(
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: const Color(0xff00694e),
+    brightness: brightness,
+  ),
+);
 
 class KoboApp extends StatefulWidget {
   const KoboApp({super.key});
@@ -14,17 +23,11 @@ class _KoboAppState extends State<KoboApp> {
   ThemeMode mode = ThemeMode.system;
   @override
   Widget build(BuildContext context) {
-    ThemeData theme(Brightness b) => ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xff00694e),
-        brightness: b,
-      ),
-    );
     return MaterialApp(
       title: 'Kobo UI',
       debugShowCheckedModeBanner: false,
-      theme: theme(Brightness.light),
-      darkTheme: theme(Brightness.dark),
+      theme: koboTheme(Brightness.light),
+      darkTheme: koboTheme(Brightness.dark),
       themeMode: mode,
       home: Home(
         toggle: (dark) =>
@@ -67,6 +70,15 @@ class _HomeState extends State<Home> {
           kobo: 28465050,
           visible: visible,
           onToggle: () => setState(() => visible = !visible),
+        ),
+        const SizedBox(height: 18),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.tonalIcon(
+            onPressed: () => open(context, const Beneficiaries()),
+            icon: const Icon(Icons.people_outline),
+            label: const Text('Send money'),
+          ),
         ),
         const SizedBox(height: 22),
         Row(
@@ -179,54 +191,5 @@ class Receipt extends StatelessWidget {
         ),
       ),
     ],
-  );
-}
-
-class Frame extends StatelessWidget {
-  const Frame({
-    super.key,
-    required this.title,
-    required this.children,
-    this.action,
-  });
-  final String title;
-  final List<Widget> children;
-  final Widget? action;
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    body: SafeArea(
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: Column(
-            children: [
-              AppBar(
-                primary: false,
-                title: Text(
-                  title,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-                centerTitle: false,
-                actions: [?action],
-              ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.all(20),
-                  children: [
-                    ...children,
-                    const SizedBox(height: 24),
-                    const Text(
-                      'KOBO UI   /   DEMO DATA ONLY',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 11, letterSpacing: 1.4),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
   );
 }
