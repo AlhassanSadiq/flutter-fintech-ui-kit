@@ -8,6 +8,14 @@ Build a Nigerian wallet prototype with Flutter and Material 3. Explore a naira b
 
 **3 working screens · 40 planned in total** · [Roadmap and research](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Starter issues](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/labels/good%20first%20issue)
 
+## Continuing development
+
+Start with the [engineering handoff](docs/HANDOFF.md) for the current review queue and proposed transfer flow. Check open work before starting screen 04.
+
+- [Architecture and design](docs/ARCHITECTURE.md) explains navigation, state ownership, money formatting and the visual system.
+- [Verification guide](docs/VERIFICATION.md) covers the clean build, manual scenarios and troubleshooting.
+- [Agent instructions](AGENTS.md) describe how to resume work and keep the handoff current.
+
 ## Run the demo
 
 Tested with Flutter 3.44.8 and Dart 3.12.2. Use a Flutter installation with Chrome available.

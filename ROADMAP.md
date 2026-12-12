@@ -12,6 +12,8 @@ A screen is a distinct navigable destination. Filters, overlays, theme variants 
 | 0.6 · Entry and identity (29–34) | 29 Welcome, 30 Sign in, 31 Create profile, 32 Verification code, 33 Verification overview, 34 Verification status | Simulate onboarding with predefined examples. No real passwords, IDs or uploads. |
 | 1.0 · Account (35–40) | 35 Profile, 36 Preferences, 37 Notifications, 38 Notification detail, 39 Help centre, 40 Support conversation | Navigate the whole gallery, verify themes, review documentation and publish tested platform notes. |
 
+See the [engineering handoff](docs/HANDOFF.md) for active contributions and screen-by-screen transfer acceptance checks.
+
 ## How we build it
 
 The maintainer owns navigation, visual decisions, fixture conventions and reviews. Finish one usable flow before opening a new milestone. Contributors can take one screen, a component or a test. Each screen needs a route, a way back, fictional data, screenshots and a widget test. The maintainer can complete every unclaimed task. There is no dependency on volunteer availability.
