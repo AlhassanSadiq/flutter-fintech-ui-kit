@@ -12,6 +12,22 @@ class Entry {
   final IconData icon;
 }
 
+class Beneficiary {
+  const Beneficiary(this.name, this.bank, this.maskedAccount);
+  final String name, bank, maskedAccount;
+
+  String get initials {
+    final parts = name.split(' ');
+    return parts.length > 1 ? '${parts.first[0]}${parts.last[0]}' : name[0];
+  }
+}
+
+const beneficiaries = [
+  Beneficiary('Amina Bello', 'Greenline Bank', '•••• •••• 4821'),
+  Beneficiary('Chinedu Okafor', 'Sahel Trust Bank', '•••• •••• 0937'),
+  Beneficiary('Zainab Musa', 'Coastal Union Bank', '•••• •••• 7614'),
+];
+
 const entries = [
   Entry(
     'Airtime top-up',

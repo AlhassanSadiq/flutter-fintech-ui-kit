@@ -38,8 +38,10 @@ class Dashboard extends StatefulWidget {
     required this.toggleTheme,
     required this.showActivity,
     required this.openRecord,
+    this.openBeneficiaries,
   });
   final VoidCallback toggleTheme, showActivity;
+  final VoidCallback? openBeneficiaries;
   final ValueChanged<Entry> openRecord;
   @override
   State<Dashboard> createState() => _DashboardState();
@@ -145,6 +147,10 @@ class _DashboardState extends State<Dashboard> {
   void action(String label) {
     final w = wallets[selected];
     if (label == 'Send') {
+      if (widget.openBeneficiaries != null) {
+        widget.openBeneficiaries!();
+        return;
+      }
       panel('Send from ${w.code}', [
         for (final name in ['Tomi Cole', 'Mira Day'])
           ListTile(
