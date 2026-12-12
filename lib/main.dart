@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'demo.dart';
+import 'widgets/dashboard.dart';
 import 'widgets/wallet.dart';
 
 void main() => runApp(const KoboApp());
@@ -14,12 +15,27 @@ class _KoboAppState extends State<KoboApp> {
   ThemeMode mode = ThemeMode.system;
   @override
   Widget build(BuildContext context) {
-    ThemeData theme(Brightness b) => ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xff00694e),
-        brightness: b,
-      ),
-    );
+    ThemeData theme(Brightness b) {
+      final dark = b == Brightness.dark;
+      final scheme =
+          ColorScheme.fromSeed(
+            seedColor: const Color(0xff8caf39),
+            brightness: b,
+          ).copyWith(
+            surface: Color(dark ? 0xff0d0f10 : 0xfff8f9fa),
+            onSurface: Color(dark ? 0xfff6f7f8 : 0xff141619),
+            primary: Color(dark ? 0xffc8f560 : 0xff426414),
+            outlineVariant: Color(dark ? 0xff303337 : 0xffdfe2e4),
+            surfaceContainer: Color(dark ? 0xff191c1e : 0xffffffff),
+          );
+      return ThemeData(
+        fontFamily: 'Jakarta',
+        colorScheme: scheme,
+        scaffoldBackgroundColor: scheme.surface,
+        appBarTheme: AppBarTheme(backgroundColor: scheme.surface),
+      );
+    }
+
     return MaterialApp(
       title: 'Kobo UI',
       debugShowCheckedModeBanner: false,
@@ -42,51 +58,13 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  bool visible = true;
   @override
-  Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Frame(
-      title: 'Kobo',
-      action: IconButton(
-        tooltip: 'Switch theme',
-        onPressed: () => widget.toggle(dark),
-        icon: Icon(dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
-      ),
-      children: [
-        const Text(
-          'Welcome back, Ada',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.w600,
-            letterSpacing: -.7,
-          ),
-        ),
-        const SizedBox(height: 18),
-        BalanceCard(
-          kobo: 28465050,
-          visible: visible,
-          onToggle: () => setState(() => visible = !visible),
-        ),
-        const SizedBox(height: 22),
-        Row(
-          children: [
-            const Expanded(
-              child: Text(
-                'Recent activity',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-              ),
-            ),
-            TextButton(
-              onPressed: () => open(context, const Activity()),
-              child: const Text('View all'),
-            ),
-          ],
-        ),
-        for (final item in entries.take(3)) tile(context, item),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Dashboard(
+    toggleTheme: () =>
+        widget.toggle(Theme.of(context).brightness == Brightness.dark),
+    showActivity: () => open(context, const Activity()),
+    openRecord: (entry) => open(context, Receipt(entry: entry)),
+  );
 }
 
 void open(BuildContext context, Widget page) =>
