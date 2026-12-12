@@ -1,6 +1,6 @@
 # Continue work on Kobo UI
 
-**Baseline** · 12 December 2026 · [app commit 4c6185c](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/commit/4c6185c) · package `kobo_ui` · version `0.1.0+1`
+**Baseline** · 12 December 2026 · [app commit cda9494](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/commit/cda9494) · package `kobo_ui` · version `0.1.0+1`
 
 Kobo UI is an MIT-licensed Flutter example app for prototyping Nigerian wallet interfaces. The product goal is a reusable set of connected flows that contributors can run with no credentials. Three of the [40 planned destinations](../ROADMAP.md) are in the baseline. Only count a screen after its route, return path, tests and documentation land.
 
@@ -26,11 +26,11 @@ gh pr view 5 -R AlhassanSadiq/flutter-fintech-ui-kit --json state,mergeable,file
 
 | Work | Observed status | Next decision |
 | --- | --- | --- |
-| [PR 4](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/pull/4) for [issue 3](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/issues/3) | Open, mergeable, test file only | Review the outgoing filter, receipt back navigation and reset to All. Run the proposed test before approval. |
-| [PR 5](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/pull/5) for [issue 1](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/issues/1) | Open, mergeable at head 03efd26 | Coordinate with the contributor before building another beneficiary screen. Check how the proposed route relates to the current Send action. Review the proposed Frame extraction, lint configuration and dependency lock changes individually. |
+| [PR 4](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/pull/4) for [issue 3](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/issues/3) | Merged | Outgoing filtering, receipt back navigation and reset to All now have regression coverage. |
+| [PR 5](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/pull/5) for [issue 1](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/issues/1) | Changes requested on 03efd26 | The submitted Home calls removed BalanceCard and visible symbols. See the [review](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/pull/5#pullrequestreview-6309926085). Check how the proposed route relates to the current Send action. Review the proposed Frame extraction, lint configuration and dependency lock changes individually. |
 | [Issue 2](https://github.com/AlhassanSadiq/flutter-fintech-ui-kit/issues/2) | Open, no linked implementation found in the open PR list | A separate task for a fictional receipt reference, accessible copy control, feedback and test. Coordinate edits to Entry with PR 5. |
 
-Neither PR is included in the baseline. Mergeability can change. Verify the diff and tests independently. The repository has a PR template and no checked-in CI workflow at this snapshot.
+PR 5 remains outside the baseline. Verify the diff and tests independently. [Flutter CI](../.github/workflows/flutter.yml) runs on pushes to main and pull requests targeting main.
 
 ## Next milestone · simulated bank transfers
 
