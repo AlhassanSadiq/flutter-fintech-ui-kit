@@ -76,4 +76,18 @@ void main() {
     expect(find.text('₦284,650.50'), findsNothing);
     expect(find.text('£620.00'), findsNothing);
   });
+  testWidgets('receipt shows reference and confirms copy', (t) async {
+    await t.binding.setSurfaceSize(const Size(320, 700));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    await t.pumpWidget(const KoboApp());
+    await t.tap(find.text('View all'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Tomi Cole'));
+    await t.pumpAndSettle();
+    expect(find.text('Reference'), findsOneWidget);
+    expect(find.text('KBT-1025'), findsOneWidget);
+    await t.tap(find.byTooltip('Copy reference'));
+    await t.pumpAndSettle();
+    expect(find.text('Reference copied'), findsOneWidget);
+  });
 }

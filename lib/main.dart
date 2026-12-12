@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'demo.dart';
 import 'widgets/dashboard.dart';
 import 'widgets/wallet.dart';
@@ -138,18 +139,34 @@ class Receipt extends StatelessWidget {
               ('Date', entry.date),
               ('Category', entry.category),
               ('Direction', entry.kobo > 0 ? 'Incoming' : 'Outgoing'),
+              ('Reference', entry.reference),
             ])
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Expanded(child: Text(row.$1)),
-                    Flexible(
-                      child: Text(
-                        row.$2,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
+                    if (row.$1 == 'Reference') ...[
+                      Text(row.$1),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          row.$2,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: 8),
+                      CopyReferenceButton(reference: row.$2),
+                    ] else ...[
+                      Expanded(child: Text(row.$1)),
+                      Flexible(
+                        child: Text(
+                          row.$2,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -157,6 +174,22 @@ class Receipt extends StatelessWidget {
         ),
       ),
     ],
+  );
+}
+
+class CopyReferenceButton extends StatelessWidget {
+  const CopyReferenceButton({super.key, required this.reference});
+  final String reference;
+  @override
+  Widget build(BuildContext context) => IconButton(
+    onPressed: () {
+      Clipboard.setData(ClipboardData(text: reference));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Reference copied')));
+    },
+    tooltip: 'Copy reference',
+    icon: const Icon(Icons.content_copy, size: 20),
   );
 }
 
