@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kobo_ui/main.dart';
+import 'package:kobo_ui/demo.dart';
+
+void main() {
+  test('formats kobo with two decimal places', () {
+    expect(money(1), '₦0.01');
+    expect(money(-825050), '−₦8,250.50');
+  });
+  testWidgets('balance privacy and theme toggle', (t) async {
+    await t.pumpWidget(const KoboApp());
+    expect(find.text('₦284,650.50'), findsOneWidget);
+    await t.tap(find.byTooltip('Hide balance'));
+    await t.pumpAndSettle();
+    expect(find.text('₦284,650.50'), findsNothing);
+    await t.tap(find.byTooltip('Switch theme'));
+    await t.pumpAndSettle();
+    expect(Theme.of(t.element(find.byType(Home))).brightness, Brightness.dark);
+  });
+  testWidgets('filter incoming activity and inspect a receipt', (t) async {
+    await t.pumpWidget(const KoboApp());
+    await t.tap(find.text('View all'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Incoming'));
+    await t.pumpAndSettle();
+    expect(find.text('Electricity'), findsNothing);
+    await t.tap(find.text('Tomi Cole'));
+    await t.pumpAndSettle();
+    expect(find.text('Completed'), findsOneWidget);
+    expect(find.text('₦42,000.00'), findsOneWidget);
+  });
+}
